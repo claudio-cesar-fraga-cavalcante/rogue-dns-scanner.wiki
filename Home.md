@@ -64,3 +64,31 @@ Um pesquisador tenta usar o RogueDNSScanner para validar comportamento de servid
 Ao varrer esses servidores, o programa marca vários como suspeitos erroneamente.
 Isso acontece porque o scan não considera políticas de split-horizon.
 O usuário inicia uma investigação manual para validar os resultados.
+
+# 🛠️ Documentação Técnica do Projeto
+1. Requisitos Funcionais e Não Funcionais
+Requisitos Funcionais
+
+RF01 — Permitir varrer listas de IPs atrás de servidores DNS ativos.
+
+RF02 — Enviar consultas DNS para um host alvo.
+
+RF03 — Avaliar se a resposta corresponde ao IP legítimo.
+
+RF04 — Gerar lista de DNS suspeitos com detalhes.
+
+RF05 — Coletar metadados públicos (ex.: ASN, owner, país).
+
+RF06 — Plotar os resultados em mapa.
+
+Requisitos Não Funcionais
+
+RNF01 — O programa deve ser executável em linha de comando.
+
+RNF02 — Deve produzir logs detalhados para auditoria.
+
+RNF03 — Deve operar sem ações intrusivas (somente consultas DNS).
+
+RNF04 — Deve ser modular, permitindo futura expansão.
+
+RNF05 — Deve rodar em Python 3.14+ com uv.
