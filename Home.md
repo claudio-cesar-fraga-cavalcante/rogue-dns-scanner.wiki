@@ -33,3 +33,34 @@ Resultados dependem da qualidade das fontes de IPs e bases geográficas.
 Falsos positivos são possíveis quando um servidor DNS implementa políticas próprias de resposta.
 
 A ferramenta não executa ações intrusivas — apenas consulta servidores DNS públicos.
+
+🎯 # Visão de Projeto
+
+Esta seção orienta a intenção original do projeto, seu uso esperado e seu desenvolvimento futuro.
+
+✅ **Cenário Positivo 1**
+
+Ana, analista de cibersegurança, está investigando relatos de usuários que afirmam estar sendo redirecionados a sites falsos. Ela executa o RogueDNSScanner usando uma lista de servidores DNS suspeitos coletados pela equipe.
+O programa identifica rapidamente três servidores que retornam IPs incorretos para o domínio em questão, marca-os como “suspeitos”, gera a localização geográfica e envia um relatório visual.
+Com isso, Ana consegue acionar o time responsável por isolar o tráfego que passava por esses DNS maliciosos e mitigar o ataque.
+
+✅ **Cenário Positivo 2**
+
+Carlos, estudante de redes, utiliza o RogueDNSScanner para compreender como resoluções DNS funcionam ao redor do mundo.
+Ele roda o programa com um domínio de testes e observa que diversos servidores públicos respondem corretamente, enquanto alguns retornam respostas divergentes.
+Usando o mapa gerado, Carlos visualiza onde estão os servidores e aprende sobre discrepâncias regionais de DNS, usando a ferramenta como material para um trabalho prático.
+
+❌ **Cenário Negativo 1**
+
+Beatriz tenta usar o RogueDNSScanner para validar servidores DNS internos da empresa.
+Porém, tais servidores só respondem para hosts autorizados na VPN.
+Quando ela executa o programa externamente, todos são marcados como “não responsivos”.
+O problema não é a ferramenta, mas a configuração de acesso interno — que impede medições externas.
+Beatriz entende que a ferramenta funciona conforme esperado, mas não é adequada para ambientes privados restritos.
+
+❌** Cenário Negativo 2**
+
+Um pesquisador tenta usar o RogueDNSScanner para validar comportamento de servidores DNS que utilizam mecanismos avançados de balanceamento ou split-horizon (DNS que responde com IPs diferentes dependendo da origem).
+Ao varrer esses servidores, o programa marca vários como suspeitos erroneamente.
+Isso acontece porque o scan não considera políticas de split-horizon.
+O usuário inicia uma investigação manual para validar os resultados.
