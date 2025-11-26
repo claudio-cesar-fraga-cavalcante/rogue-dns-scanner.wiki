@@ -92,3 +92,74 @@ RNF03 — Deve operar sem ações intrusivas (somente consultas DNS).
 RNF04 — Deve ser modular, permitindo futura expansão.
 
 RNF05 — Deve rodar em Python 3.14+ com uv.
+
+# 2. Arquitetura (Visão Resumida)
+
+📦 RogueDNSScanner
+ ├── dns_scanner/
+ │   ├── resolver.py          # Testes de resolução
+ │   ├── validator.py         # Validação dos IPs
+ │   ├── geolocation.py       # Dados de localização
+ │   ├── map_generator.py     # Plotagem dos DNS
+ │   └── utils.py
+ ├── data/
+ ├── tests/
+ ├── main.py                  # CLI principal
+ └── pyproject.toml           # Configuração (uv)
+
+Arquitetura modular baseada em pipelines.
+
+Cada etapa pode ser substituída ou estendida.
+
+Projetado para receber contribuições externas.
+
+# 3. Modelo Funcional
+
+Fluxo básico:
+
+[Entrada de IPs] → [Teste de Resposta DNS] → [Validação] → [Classificação] →
+[Geolocalização] → [Mapa / relatório]
+
+
+# 📖 Manual de Utilização
+
+Cada tarefa está descrita abaixo seguindo o modelo requisitado.
+
+🧭 Tarefa A — Executar uma varredura básica
+Guia de Instruções
+
+Para executar uma varredura básica:
+
+Prepare um arquivo dns_list.txt contendo uma lista de servidores DNS (um por linha).
+
+Execute:
+
+uv run python main.py --input dns_list.txt --host exemplo.com
+
+Aguardar o resultado da análise.
+
+Visualizar o arquivo suspects.json gerado.
+
+(Opcional) Gerar o mapa:
+
+uv run python main.py --plot
+
+Exceções e problemas previstos
+
+Se um servidor DNS não responder:
+
+Será marcado como "no_response".
+
+Isso é esperado para IPs que não são realmente DNS.
+
+Se um servidor retornar IP incorreto:
+
+Será classificado como “suspeito”.
+
+Verifique se o servidor utiliza políticas que possam influenciar a resposta.
+
+Se o mapa não gerar:
+
+Verifique dependências instaladas com:
+
+uv pip install -r requirements.txt
