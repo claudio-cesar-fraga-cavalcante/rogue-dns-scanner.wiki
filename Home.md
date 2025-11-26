@@ -34,7 +34,7 @@ Falsos positivos são possíveis quando um servidor DNS implementa políticas pr
 
 A ferramenta não executa ações intrusivas — apenas consulta servidores DNS públicos.
 
-🎯 # Visão de Projeto
+# 🎯 Visão de Projeto
 
 Esta seção orienta a intenção original do projeto, seu uso esperado e seu desenvolvimento futuro.
 
