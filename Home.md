@@ -1,27 +1,28 @@
-Rogue DNS Scanner
+# Rogue DNS Scanner
+
 Rogue DNS Scanner é um programa concebido para varrer automaticamente a Internet em busca de servidores DNS, verificar seu comportamento e identificar aqueles que respondem incorretamente para um domínio específico — caracterizando possível sequestro de DNS, envenenamento de cache, mau funcionamento ou uso malicioso.
 
-Ele executa quatro funções principais:
+**Ele executa quatro funções principais:**
 
-Varredura massiva para descobertas de servidores DNS públicos.
+1. Varredura massiva para descobertas de servidores DNS públicos.
 
-Testes de resolução verificando se os servidores respondem para um host alvo.
+2. Testes de resolução verificando se os servidores respondem para um host alvo.
 
-Validação da resposta comparando o IP retornado com o IP legítimo esperado.
+3. Validação da resposta comparando o IP retornado com o IP legítimo esperado.
 
-Classificação e geolocalização de DNS suspeitos, incluindo metadados e plotagem em mapa.
+4. Classificação e geolocalização de DNS suspeitos, incluindo metadados e plotagem em mapa.
 
 O programa foi concebido para atender:
 
-Pesquisadores em segurança da informação,
+* Pesquisadores em segurança da informação,
 
-Profissionais de redes,
+* Profissionais de redes,
 
-Analistas SOC,
+* Analistas SOC,
 
-Estudantes de Computação com foco em segurança,
+* Estudantes de Computação com foco em segurança,
 
-Professores de disciplinas de redes, protocolos e cyber security.
+* Professores de disciplinas de redes, protocolos e cyber security.
 
 A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, com foco em automação e coleta confiável de evidências.
 
