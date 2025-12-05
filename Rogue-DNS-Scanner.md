@@ -1,6 +1,6 @@
 # Breve Descrição
 
-Esta ferramenta realiza a monitoração de servidores DNS buscando identificar registros suspeitos. Ele foi concebido primariamente para atender profissionais especializados em segurança da informação, administradores de rede, estudantes de Computação com foco em segurança, professores de disciplinas de redes, protocolos e cyber security.  
+Esta ferramenta realiza a monitoração de servidores DNS buscando identificar registros suspeitos. Ela foi concebida primariamente para atender profissionais especializados em segurança da informação, administradores de rede, estudantes de Computação com foco em segurança e professores de disciplinas de redes.  
 
 A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, com foco em automação e coleta confiável de evidências.
 
