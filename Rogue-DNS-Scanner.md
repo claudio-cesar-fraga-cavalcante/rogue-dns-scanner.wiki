@@ -48,7 +48,8 @@ Carla tenta escanear uma rede muito grande e congestionada (uma /8 completa) usa
 
 # Documentação Técnica do Projeto
 1. Requisitos Funcionais e Não Funcionais
-Requisitos Funcionais
+
+**Requisitos Funcionais**  
 
 RF1: O software deve permitir a varredura de uma faixa de rede IPv4 (/16) para identificar hosts que respondem a consultas DNS.
 
@@ -64,7 +65,7 @@ RF6: O software deve gravar resultados de discovery em arquivos CSV e resultados
 
 RF7: O software deve, opcionalmente, enviar um e-mail de alerta contendo os resultados das validações.
 
-Requisitos Não Funcionais
+**Requisitos Não Funcionais**  
 
 RNF1: A varredura de descoberta e o monitoramento devem utilizar multithreading para processamento paralelo eficiente.
 
