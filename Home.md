@@ -1,8 +1,6 @@
-# Rogue DNS Scanner
+# Breve Descrição**
 
-**Breve Descrição**
-
-Este programa é um gerenciador e monitor de datasets de servidores DNS, concebido primariamente para atender profissionais especializados em segurança da informação, administradores de rede, estudantes de Computação com foco em segurança, professores de disciplinas de redes, protocolos e cyber security.  
+Esta ferramenta realiza a monitoração de servidores DNS buscando identificar registros suspeitos. Ele foi concebido primariamente para atender profissionais especializados em segurança da informação, administradores de rede, estudantes de Computação com foco em segurança, professores de disciplinas de redes, protocolos e cyber security.  
 
 A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, com foco em automação e coleta confiável de evidências.
 
@@ -13,19 +11,7 @@ A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, c
 
 **Ressalvas de Uso:** O programa depende de arquivos de configuração específicos (lista_ip_dns.txt, listafqdn.txt, ips_excepcionalizar.txt) localizados no diretório input/ para a função de monitoramento funcionar corretamente. A funcionalidade de envio de e-mail requer configuração manual das credenciais SMTP no código (dns_monitor.py) e pode falhar dependendo das configurações de segurança do provedor (e.g., Gmail).
 
-
-
-* Profissionais de redes,
-
-* Analistas SOC,
-
-* Estudantes de Computação com foco em segurança,
-
-* Professores de disciplinas de redes, protocolos e cyber security.
-
-A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, com foco em automação e coleta confiável de evidências.
-
-🔴 Ressalvas
+**Ressalvas**
 
 Resultados dependem da qualidade das fontes de IPs e bases geográficas.
 
@@ -33,38 +19,34 @@ Falsos positivos são possíveis quando um servidor DNS implementa políticas pr
 
 A ferramenta não executa ações intrusivas — apenas consulta servidores DNS públicos.
 
-# 🎯 Visão de Projeto
+# Visão de Projeto
 
 Esta seção orienta a intenção original do projeto, seu uso esperado e seu desenvolvimento futuro.
 
-**✅ Cenário Positivo 1**
+## Cenário Positivo 1
 
-Ana, analista de cibersegurança, está investigando relatos de usuários que afirmam estar sendo redirecionados a sites falsos. Ela executa o RogueDNSScanner usando uma lista de servidores DNS suspeitos coletados pela equipe.
-O programa identifica rapidamente três servidores que retornam IPs incorretos para o domínio em questão, marca-os como “suspeitos”, gera a localização geográfica e envia um relatório visual.
-Com isso, Ana consegue acionar o time responsável por isolar o tráfego que passava por esses DNS maliciosos e mitigar o ataque.
+Ana, analista de cibersegurança, está investigando relatos de usuários que afirmam estar sendo redirecionados a sites falsos. Ela executa o Rogue DNS Scanner usando uma lista de servidores DNS suspeitos coletados pela equipe.
+O programa identifica rapidamente três servidores que retornam IPs incorretos para o domínio em questão. Com isso, Ana consegue acionar o time responsável por isolar o tráfego que passava por esses DNS maliciosos e mitigar o ataque.
 
-**✅ Cenário Positivo 2**
+## Cenário Positivo 2
 
-Carlos, estudante de redes, utiliza o RogueDNSScanner para compreender como resoluções DNS funcionam ao redor do mundo.
+Carlos, estudante de redes, utiliza o Rogue DNS Scanner para compreender como resoluções DNS funcionam ao redor do mundo.
 Ele roda o programa com um domínio de testes e observa que diversos servidores públicos respondem corretamente, enquanto alguns retornam respostas divergentes.
-Usando o mapa gerado, Carlos visualiza onde estão os servidores e aprende sobre discrepâncias regionais de DNS, usando a ferramenta como material para um trabalho prático.
+A partir dos endereços IPs, Carlos gera um mapa geográfico e visualiza onde aproximadamente estão os servidores e aprende sobre discrepâncias regionais de DNS, usando a ferramenta como material para um trabalho prático.
 
-**❌ Cenário Negativo 1**
+## Cenário Negativo 1
 
-Beatriz tenta usar o RogueDNSScanner para validar servidores DNS internos da empresa.
+Beatriz tenta usar o Rogue DNS Scanner para validar servidores DNS internos da empresa.
 Porém, tais servidores só respondem para hosts autorizados na VPN.
 Quando ela executa o programa externamente, todos são marcados como “não responsivos”.
 O problema não é a ferramenta, mas a configuração de acesso interno — que impede medições externas.
 Beatriz entende que a ferramenta funciona conforme esperado, mas não é adequada para ambientes privados restritos.
 
-**❌ Cenário Negativo 2**
+## Cenário Negativo 2
 
-Um pesquisador tenta usar o RogueDNSScanner para validar comportamento de servidores DNS que utilizam mecanismos avançados de balanceamento ou split-horizon (DNS que responde com IPs diferentes dependendo da origem).
-Ao varrer esses servidores, o programa marca vários como suspeitos erroneamente.
-Isso acontece porque o scan não considera políticas de split-horizon.
-O usuário inicia uma investigação manual para validar os resultados.
+Carla tenta escanear uma rede muito grande e congestionada (uma /8 completa) usando a função discovery. Devido à alta latência e ao grande número de threads simultâneas, o conf_dns.timeout de 1 segundo configurado no código dns_discovery.py é atingido frequentemente, mesmo para servidores DNS válidos que estão apenas lentos. O arquivo CSV final (dns_discovery_network_10.csv) acaba listando vários servidores como TIMEOUT ou simplesmente os ignora (usando continue no tratamento de exceção), subestimando o número real de servidores ativos. A ferramenta funcionou conforme projetado dentro de seu timeout agressivo, mas falhou em fornecer uma lista 100% completa para aquela condição de rede específica.
 
-# 🛠️ Documentação Técnica do Projeto
+# Documentação Técnica do Projeto
 1. Requisitos Funcionais e Não Funcionais
 Requisitos Funcionais
 
@@ -75,10 +57,6 @@ RF02 — Enviar consultas DNS para um host alvo.
 RF03 — Avaliar se a resposta corresponde ao IP legítimo.
 
 RF04 — Gerar lista de DNS suspeitos com detalhes.
-
-RF05 — Coletar metadados públicos (ex.: ASN, owner, país).
-
-RF06 — Plotar os resultados em mapa.
 
 Requisitos Não Funcionais
 
