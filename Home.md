@@ -1,20 +1,19 @@
 # Rogue DNS Scanner
 
-Rogue DNS Scanner é um programa concebido para varrer automaticamente a Internet em busca de servidores DNS, verificar seu comportamento e identificar aqueles que respondem incorretamente para um domínio específico — caracterizando possível sequestro de DNS, envenenamento de cache, mau funcionamento ou uso malicioso.
+**Breve Descrição**
 
-**Ele executa quatro funções principais:**
+Este programa é um gerenciador e monitor de datasets de servidores DNS, concebido primariamente para atender profissionais especializados em segurança da informação, administradores de rede, estudantes de Computação com foco em segurança, professores de disciplinas de redes, protocolos e cyber security.  
 
-1. Varredura massiva para descobertas de servidores DNS públicos.
+A natureza do programa é uma ferramenta utilitária em desenvolvimento ativo, com foco em automação e coleta confiável de evidências.
 
-2. Testes de resolução verificando se os servidores respondem para um host alvo.
+**Ele oferece duas funções específicas e relevantes:**
 
-3. Validação da resposta comparando o IP retornado com o IP legítimo esperado.
+1. discovery: Criação, organização e manutenção de listas iniciais de servidores DNS ativos em uma rede local (varredura de faixas de IP utilizando multithreading).
+2. monitor: Busca e recuperação de evidências de comportamento malicioso (DNS forging ou phishing), comparando respostas DNS com listas de IPs legítimos pré-cadastrados, e baixando o conteúdo HTML dos sites suspeitos como artefato de investigação.
 
-4. Classificação e geolocalização de DNS suspeitos, incluindo metadados e plotagem em mapa.
+**Ressalvas de Uso:** O programa depende de arquivos de configuração específicos (lista_ip_dns.txt, listafqdn.txt, ips_excepcionalizar.txt) localizados no diretório input/ para a função de monitoramento funcionar corretamente. A funcionalidade de envio de e-mail requer configuração manual das credenciais SMTP no código (dns_monitor.py) e pode falhar dependendo das configurações de segurança do provedor (e.g., Gmail).
 
-O programa foi concebido para atender:
 
-* Pesquisadores em segurança da informação,
 
 * Profissionais de redes,
 
