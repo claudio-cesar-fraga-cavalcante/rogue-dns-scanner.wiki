@@ -79,7 +79,7 @@ RNF05 — Deve executar em Python 3.12+ com uv.
 
 # 2. Modelo Funcional
 
-Fluxo básico:
+**Fluxo básico:**
 
 [Entrada de IPs] → [Teste de Resposta DNS] → [Validação] → [Obter Evidências] → [Gerar Relatório] → [Enviar Email]
 
